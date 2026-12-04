@@ -1,51 +1,87 @@
-# Dokumentasi Proyek: Pengelolaan Dana per Peruntukan
-### Kelompok 7 — Klaster Keuangan | Baitulmal Tazkia
+# Dokumentasi Proyek: Serah Terima dan Setoran Kas Booth
+### Kelompok 8 — Modul K6: Penerimaan Donasi Luring | Baitulmal Tazkia
 **Program Studi Sistem Informasi — STMIK Tazkia (Tahun Akademik Gasal 2026/2027)**  
-*Mata Kuliah: MISI.302, MISI.303, MISI.304, MISI.305*
+*Mata Kuliah: MISI.302–305 (Semester 3)*
 
 ---
 
-## 📌 Ringkasan Informasi Proyek (Sementara)
+## 📌 Ringkasan Informasi Proyek
 
-Repositori ini difokuskan sebagai **pusat dokumentasi proyek** bagi Kelompok 7 dalam menganalisis dan merancang kebutuhan sistem **Pengelolaan Dana per Peruntukan** untuk Baitulmal Tazkia.
+Repositori ini merupakan **pusat dokumentasi proyek** bagi **Kelompok 8** dalam menganalisis dan merancang kebutuhan sistem **Serah Terima dan Setoran Kas Booth** untuk **Baitulmal Tazkia**, mengacu pada penyusunan ulang prioritas kebutuhan pada berita acara **BMT-KKS-001** tanggal **12 November 2026**.
 
-### Latar Belakang & Masalah
-Baitulmal Tazkia mengelola penghimpunan dan penyaluran dana ZISWAF (Zakat, Infak, Sedekah, dan Wakaf). Saat ini, sistem operasional pengelolaan dana masih menghadapi tantangan:
-* **Pencatatan Manual**: Pembukuan peruntukan dana masih dilakukan menggunakan *spreadsheet*.
-* **Pemisahan Dana ZISWAF**: Dana zakat (khusus 8 asnaf), infak, sedekah, dan kampanye terikat tidak boleh tercampur. Kesalahan pencatatan manual berisiko melanggar ketentuan syariah.
-* **Konfirmasi Saldo Sebelum Penyaluran**: Masih mengandalkan percakapan grup chat, sehingga verifikasi ketersediaan dana membutuhkan waktu dan rentan keliru.
-* **Perhitungan Hak Amil**: Hak operasional amil perlu dihitung dan dipisahkan secara transparan sejak dana diterima.
+| Atribut | Keterangan |
+| :--- | :--- |
+| **Kelompok** | Kelompok 8 |
+| **Modul** | K6 — Penerimaan Donasi Luring |
+| **Subsistem** | Serah Terima dan Setoran Kas Booth |
+| **Pasangan Kelompok** | Kelompok 7 (*Penerimaan Donasi di Booth*) |
+| **Gelombang *Go-Live*** | Gelombang 3 |
+| **Bobot & Anggota** | Bobot ringkas, 3 orang |
+| **Tim Portofolio (Semester 5)** | Tim 3 — Keuangan dan Kepatuhan (*Observability dan Operasi*, MISI.501, MISI.504, MISI.506) |
 
-### Tujuan Proyek
-1. Mendokumentasikan analisis proses bisnis dan tata kelola dana peruntukan saat ini serta usulan perbaikannya.
+---
+
+## 🎯 Lingkup Awal & Sumber Kebutuhan
+
+Berdasarkan **Lembar Pendaftaran Kelompok dan Tim (Proyek Terintegrasi Baitulmal Tazkia)**, ruang lingkup awal subsistem **Serah Terima dan Setoran Kas Booth** meliputi:
+
+1. **Serah Terima Uang Tunai Berjenjang**: Proses serah terima uang tunai secara berjenjang dari petugas *booth* kepada koordinator, lalu dari koordinator kepada bagian keuangan.
+2. **Pencocokan Kas Fisik dengan Sesi *Booth***: Pencocokan uang tunai fisik dengan ringkasan penutupan sesi *booth*.
+3. **Pencatatan Setoran & Rekonsiliasi Mutasi**: Pencatatan setoran ke rekening bank beserta bukti setornya, lalu pencocokan dengan baris mutasi rekening dari kelompok **Kanal Pembayaran Digital dan Settlement** (Kelompok 6).
+4. **Penanganan Selisih Kas**: Pencatatan selisih kas beserta penelusuran dan penyelesaiannya.
+
+### Asal Sumber Lingkup
+* **BMT-KKS-001 (Modul K6)**: Modul Penerimaan Donasi Luring yang dikonfirmasi Baitulmal Tazkia.
+* **Kebutuhan Implisit**: Pencocokan setoran dengan baris mutasi rekening dari **Kelompok 6** (*Kanal Pembayaran Digital dan Settlement*).
+
+### Autentikasi & Hak Akses
+* Seluruh subsistem menggunakan mekanisme *login* staf dengan **akun Google** dan **tabel peran milik subsistem masing-masing**.
+
+---
+
+## 🔗 Keterkaitan dengan Kelompok Lain
+
+Dalam ekosistem Proyek Terintegrasi Baitulmal Tazkia, subsistem Kelompok 8 berinteraksi langsung dengan subsistem berikut:
+
+* **Kelompok 7 — Penerimaan Donasi di Booth** *(Pasangan, Modul K6)*: Menghasilkan ringkasan penutupan sesi *booth* (jumlah donasi per metode pembayaran) sebagai dasar serah terima uang tunai.
+* **Kelompok 6 — Kanal Pembayaran Digital dan Settlement** *(Modul K4)*: Menyediakan baris mutasi rekening bank Baitulmal Tazkia untuk dicocokkan dengan catatan setoran kas *booth*.
+* **Kelompok 11 — Laporan Penghimpunan dan Tutup Periode** *(Modul K10)*: Memerlukan pernyataan bagian keuangan pada saat tutup periode bahwa uang tunai *booth* periode tersebut sudah disetor ke rekening, beserta selisih yang masih ditelusuri.
+
+---
+
+## 🏁 Tujuan Proyek
+
+1. Mendokumentasikan analisis proses bisnis serah terima, verifikasi kas fisik, penyetoran ke bank, serta penanganan selisih kas *booth* beserta usulan perbaikannya.
 2. Menyusun spesifikasi kebutuhan sistem (*Software Requirements Specification* - SRS) dan matriks keterlacakan kebutuhan (*Requirements Traceability Matrix* - RTM).
 3. Mengidentifikasi pemangku kepentingan (*stakeholder*), analisis risiko, dan studi kelayakan.
-4. Menjadi dokumen acuan resmi bagi tim pengembang (*developer*) sebelum tahap pembuatan aplikasi dimulai.
+4. Menjadi dokumen acuan resmi bagi tim pengembang sebelum fase implementasi dimulai.
 
 ---
 
-## 📁 Struktur Folder Repositori (Fokus Dokumen)
+## 📁 Struktur Folder Repositori
 
-Saat ini repositori hanya memuat dokumen proyek. Folder dan konfigurasi teknis untuk *developer* akan dibuat langsung oleh tim pengembang saat fase pemrograman/konstruksi dimulai:
+Saat ini repositori difokuskan untuk penyimpanan dokumen proyek. Struktur teknis kode sumber akan ditambahkan saat fase konstruksi dimulai:
 
 ```text
-Pengelolaan-Dana-per-Peruntukan/
+Serah Terima dan Setoran Kas Booth/
 ├── docs/             # Berisi seluruh dokumen proyek berformat Markdown (.md)
 │                     # (Piagam Proyek, Stakeholder Register, SRS, RTM, Risk Register, dsb.)
 ├── CONTRIBUTING.md   # Aturan resmi kolaborasi Git, pembuatan branch, dan format .md
-└── README.md         # Ringkasan informasi umum proyek
+└── README.md         # Ringkasan informasi proyek Kelompok 8
 ```
 
 ---
 
-## 👥 Tim & Pembagian Tugas (Jobdesk)
-Dokumen-dokumen di dalam folder `docs/` akan disusun secara bertahap oleh anggota tim sesuai perannya:
-* **Business Analyst (BA)**: Memimpin elisitasi kebutuhan, analisis situasi berjalan, serta penyusunan draf SRS dan RTM.
-* **System Architect / Technical Lead**: Menyusun analisis perancangan arsitektur, spesifikasi antarmuka, dan dokumen teknis perancangan.
-* **Anggota Tim Lainnya**: Melengkapi stakeholder register, risk register, studi kelayakan, dan persiapan skenario pengujian.
+## 👥 Tim & Pembagian Tugas (3 Orang — Bobot Ringkas)
+
+Dokumen di dalam folder `docs/` disusun secara bertahap oleh anggota tim sesuai pembagian peran:
+* **Business Analyst (BA)**: Memimpin elisitasi kebutuhan, pemetaan alur serah terima dan rekonsiliasi kas *booth*, serta penyusunan draf SRS dan RTM.
+* **System Architect / Technical Lead**: Menyusun rancangan arsitektur sistem, integrasi data antar-subsistem (Kelompok 7, Kelompok 6, dan Kelompok 11), skema peran staf, dan dokumen teknis perancangan.
+* **Project & Quality Lead**: Melengkapi Piagam Proyek, *stakeholder register*, *risk register*, studi kelayakan, dan skenario pengujian.
 
 ---
 
 ## 📖 Panduan Kolaborasi
+
 Seluruh anggota tim yang akan membuat atau memperbarui dokumen diwajibkan membaca aturan kolaborasi pada file:  
-👉 **[CONTRIBUTING.md](CONTRIBUTING.md)** (Memuat aturan branch masing-masing peran, standar penulisan file `.md`, serta alur clone dan pull dari branch `main`).
+👉 **[CONTRIBUTING.md](CONTRIBUTING.md)** (Memuat aturan *branch* masing-masing peran, standar penulisan file `.md`, serta alur *clone* dan *pull* dari *branch* `main`).
