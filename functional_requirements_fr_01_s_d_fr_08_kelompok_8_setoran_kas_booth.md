@@ -1,4 +1,4 @@
-# TABEL SKALA PRIORITAS && TINGKAT KESULITAN FITUR
+# TABEL SKALA PRIORITAS & TINGKAT KESULITAN FITUR
 
 **Subsistem Serah Terima dan Setoran Kas Booth (Modul K6 Penerimaan Donasi Luring) – Baitulmal Tazkia · Kelompok 8**
 
